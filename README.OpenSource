@@ -1,0 +1,11 @@
+[
+    {
+        "Name": " dateparse",
+        "License": " MIT License ",
+        "License File": " LICENSE ",
+        "Version Number": " v1.0.1 ",
+        "Owner": "唐梓鑫"
+        "Upstream URL": "https://gitcode.com/leaveWhite9088/dateparse",
+        "Description": " 一个高性能、功能丰富的日期时间解析库。."
+    }
+]
