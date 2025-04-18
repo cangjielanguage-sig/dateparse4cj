@@ -21,14 +21,6 @@ dateparse 是一个基于 cangjie 标准库实现的高性能、功能丰富的�
 - **高性能实现**：经过优化的解析算法，处理速度快，资源占用少。
 - 本项目参考了项目 [dateparse](https://github.com/araddon/dateparse)，结合仓颉的时间解析特性设计
 
-### 项目计划
-
-- 2025/3/12 function freeze 
-- 2025/3/15 添加更多本地化日期格式支持
-- 2025/3/21 优化性能并减少内存占用 
-- 2025/3/25 增加日期格式化功能模块
-- 2025/3/28 新增支持的日期格式
-
 ## 项目架构
 
 架构图文说明，包括模块说明、架构层次等详细说明。
@@ -178,6 +170,12 @@ public static func retryAmbiguousDateWithSwap(retryAmbiguousDateWithSwap: Bool):
 ```
 
 ## 使用说明
+
+### 依赖引用
+```shell
+[dependencies]
+    dateparse4cj = { git = "https://gitcode.com/Cangjie-SIG/dateparse4cj.git" }
+```
 
 ### 编译构建
 
