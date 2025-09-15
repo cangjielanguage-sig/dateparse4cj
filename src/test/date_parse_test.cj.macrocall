@@ -49,454 +49,528 @@ import dateparse.*
 /* 18.31 */        let _ = try {
 /* 18.32 */            try {
 /* 18.33 */                DateParse.default.parseAny("INVALID", None, None)
-/* 18.34 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
+/* 18.34 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
 /* 18.35 */                None < Exception >
 /* 18.36 */            } catch(e: Exception) {
-/* 18.37 */                e
-/* 18.38 */            }
-/* 18.39 */        } catch(e: Exception) {
-/* 18.40 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.41 */                throw e
-/* 18.42 */            }
-/* 18.43 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.44 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.45 */            None < Exception >
-/* 18.46 */        }
-/* 18.47 */        
-/* 18.48 */        let _ = try {
-/* 18.49 */            try {
-/* 18.50 */                DateParse.default.parseAny("138421636711122233311111", None, None)
-/* 18.51 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.52 */                None < Exception >
-/* 18.53 */            } catch(e: Exception) {
-/* 18.54 */                e
-/* 18.55 */            }
-/* 18.56 */        } catch(e: Exception) {
-/* 18.57 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.58 */                throw e
-/* 18.59 */            }
-/* 18.60 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.61 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.62 */            None < Exception >
-/* 18.63 */        }
-/* 18.64 */        
-/* 18.65 */        let _ = try {
-/* 18.66 */            try {
-/* 18.67 */                DateParse.default.parseAny("-1314", None, None)
-/* 18.68 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.69 */                None < Exception >
-/* 18.70 */            } catch(e: Exception) {
-/* 18.71 */                e
-/* 18.72 */            }
-/* 18.73 */        } catch(e: Exception) {
-/* 18.74 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.75 */                throw e
-/* 18.76 */            }
-/* 18.77 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.78 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.79 */            None < Exception >
-/* 18.80 */        }
-/* 18.81 */        
-/* 18.82 */        let _ = try {
-/* 18.83 */            try {
-/* 18.84 */                DateParse.default.parseAny("2014-13-13 08:20:13,787", None, None)
-/* 18.85 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.86 */                None < Exception >
-/* 18.87 */            } catch(e: Exception) {
-/* 18.88 */                e
-/* 18.89 */            }
-/* 18.90 */        } catch(e: Exception) {
-/* 18.91 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.92 */                throw e
-/* 18.93 */            }
-/* 18.94 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.95 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.96 */            None < Exception >
-/* 18.97 */        }
-/* 18.98 */        
-/* 18.99 */    }
-/* 18.100 */    
-/* 18.101 */    @Attribute[TestCase_3]
-/* 18.102 */    public func testParseLayout(): Unit {
-/* 18.103 */        for(item in testLayouts) {
-/* 18.104 */            var ts: String = DateParse.default.parseFormat(item[0], None, None)
-/* 18.105 */            expectEqual("ts", "item[1]", ts, item[1])
-/* 18.106 */        }
-/* 18.107 */        let _ = try {
-/* 18.108 */            try {
-/* 18.109 */                DateParse.default.parseFormat("3", None, None)
-/* 18.110 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.111 */                None < Exception >
-/* 18.112 */            } catch(e: Exception) {
-/* 18.113 */                e
+/* 18.37 */                if(e is AssertException) {
+/* 18.38 */                    throw e
+/* 18.39 */                }
+/* 18.40 */                if(e is AssertIntermediateException) {
+/* 18.41 */                    throw e
+/* 18.42 */                }
+/* 18.43 */                e
+/* 18.44 */            }
+/* 18.45 */        } catch(e: Exception) {
+/* 18.46 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.47 */                throw e
+/* 18.48 */            }
+/* 18.49 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.50 */            None < Exception >
+/* 18.51 */        }
+/* 18.52 */        
+/* 18.53 */        let _ = try {
+/* 18.54 */            try {
+/* 18.55 */                DateParse.default.parseAny("138421636711122233311111", None, None)
+/* 18.56 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.57 */                None < Exception >
+/* 18.58 */            } catch(e: Exception) {
+/* 18.59 */                if(e is AssertException) {
+/* 18.60 */                    throw e
+/* 18.61 */                }
+/* 18.62 */                if(e is AssertIntermediateException) {
+/* 18.63 */                    throw e
+/* 18.64 */                }
+/* 18.65 */                e
+/* 18.66 */            }
+/* 18.67 */        } catch(e: Exception) {
+/* 18.68 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.69 */                throw e
+/* 18.70 */            }
+/* 18.71 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.72 */            None < Exception >
+/* 18.73 */        }
+/* 18.74 */        
+/* 18.75 */        let _ = try {
+/* 18.76 */            try {
+/* 18.77 */                DateParse.default.parseAny("-1314", None, None)
+/* 18.78 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.79 */                None < Exception >
+/* 18.80 */            } catch(e: Exception) {
+/* 18.81 */                if(e is AssertException) {
+/* 18.82 */                    throw e
+/* 18.83 */                }
+/* 18.84 */                if(e is AssertIntermediateException) {
+/* 18.85 */                    throw e
+/* 18.86 */                }
+/* 18.87 */                e
+/* 18.88 */            }
+/* 18.89 */        } catch(e: Exception) {
+/* 18.90 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.91 */                throw e
+/* 18.92 */            }
+/* 18.93 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.94 */            None < Exception >
+/* 18.95 */        }
+/* 18.96 */        
+/* 18.97 */        let _ = try {
+/* 18.98 */            try {
+/* 18.99 */                DateParse.default.parseAny("2014-13-13 08:20:13,787", None, None)
+/* 18.100 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.101 */                None < Exception >
+/* 18.102 */            } catch(e: Exception) {
+/* 18.103 */                if(e is AssertException) {
+/* 18.104 */                    throw e
+/* 18.105 */                }
+/* 18.106 */                if(e is AssertIntermediateException) {
+/* 18.107 */                    throw e
+/* 18.108 */                }
+/* 18.109 */                e
+/* 18.110 */            }
+/* 18.111 */        } catch(e: Exception) {
+/* 18.112 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.113 */                throw e
 /* 18.114 */            }
-/* 18.115 */        } catch(e: Exception) {
-/* 18.116 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.117 */                throw e
-/* 18.118 */            }
-/* 18.119 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.120 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.121 */            None < Exception >
-/* 18.122 */        }
-/* 18.123 */        
-/* 18.124 */        let _ = try {
-/* 18.125 */            try {
-/* 18.126 */                DateParse.default.parseFormat("hello", None, None)
-/* 18.127 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.128 */                None < Exception >
-/* 18.129 */            } catch(e: Exception) {
-/* 18.130 */                e
-/* 18.131 */            }
-/* 18.132 */        } catch(e: Exception) {
-/* 18.133 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.134 */                throw e
-/* 18.135 */            }
-/* 18.136 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.137 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.138 */            None < Exception >
-/* 18.139 */        }
-/* 18.140 */        
-/* 18.141 */        let _ = try {
-/* 18.142 */            try {
-/* 18.143 */                DateParse.default.parseFormat("2009-15-12T22:15Z", None, None)
-/* 18.144 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.145 */                None < Exception >
-/* 18.146 */            } catch(e: Exception) {
-/* 18.147 */                e
-/* 18.148 */            }
-/* 18.149 */        } catch(e: Exception) {
-/* 18.150 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.151 */                throw e
-/* 18.152 */            }
-/* 18.153 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.154 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.155 */            None < Exception >
-/* 18.156 */        }
-/* 18.157 */        
-/* 18.158 */        let _ = try {
-/* 18.159 */            try {
-/* 18.160 */                DateParse.default.parseFormat("5,000-9,999", None, None)
-/* 18.161 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.162 */                None < Exception >
-/* 18.163 */            } catch(e: Exception) {
-/* 18.164 */                e
-/* 18.165 */            }
-/* 18.166 */        } catch(e: Exception) {
-/* 18.167 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.168 */                throw e
-/* 18.169 */            }
-/* 18.170 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.171 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.172 */            None < Exception >
-/* 18.173 */        }
-/* 18.174 */        
-/* 18.175 */        let _ = try {
-/* 18.176 */            try {
-/* 18.177 */                DateParse.default.parseFormat("2019-05-29T08:41-047", None, None)
-/* 18.178 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.179 */                None < Exception >
-/* 18.180 */            } catch(e: Exception) {
-/* 18.181 */                e
-/* 18.182 */            }
-/* 18.183 */        } catch(e: Exception) {
-/* 18.184 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.185 */                throw e
-/* 18.186 */            }
-/* 18.187 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.188 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.189 */            None < Exception >
-/* 18.190 */        }
-/* 18.191 */        
-/* 18.192 */    }
-/* 18.193 */    
-/* 18.194 */    @Attribute[TestCase_4]
-/* 18.195 */    public func testParseStrict(): Unit {
-/* 18.196 */        let testParseStrict = Array < String >(["03-03-14", "3.3.2014", "08.09.71", "3/5/2014", "3/5/2014", "08/08/71", "04/02/2014 04:08:09", "4/2/2014 04:08:09", "hello"])
-/* 18.197 */        for(item in testParseStrict) {
-/* 18.198 */            let _ = try {
-/* 18.199 */                try {
-/* 18.200 */                    DateParse.default.parseStrict(item, None, None)
-/* 18.201 */                    failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.202 */                    None < Exception >
-/* 18.203 */                } catch(e: Exception) {
-/* 18.204 */                    e
-/* 18.205 */                }
-/* 18.206 */            } catch(e: Exception) {
-/* 18.207 */                if(e is AssertException || e is AssertIntermediateException) {
-/* 18.208 */                    throw e
-/* 18.209 */                }
-/* 18.210 */                let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.211 */                expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.212 */                None < Exception >
-/* 18.213 */            }
-/* 18.214 */            
-/* 18.215 */        }
-/* 18.216 */        expectEqual("DateParse.default.parseStrict(\"2009-08-12T22:15Z\", None, None).toString()", "\"2009-08-12T22:15:00Z\"", DateParse.default.parseStrict("2009-08-12T22:15Z", None, None).toString(), "2009-08-12T22:15:00Z")
-/* 18.217 */    }
-/* 18.218 */    
-/* 18.219 */    @Attribute[TestCase_5]
-/* 18.220 */    public func testParseInLocation(): Unit {
-/* 18.221 */        var ts = DateParse.default.mustParse("2013-02-01 00:00:00", TimeZone.UTC, None)
-/* 18.222 */        expectEqual("\"GMT\"", "ts.zone.toString()", "GMT", ts.zone.toString())
-/* 18.223 */        expectEqual("\"2013-02-01T00:00:00Z\"", "ts.toString()", "2013-02-01T00:00:00Z", ts.toString())
-/* 18.224 */        ts = DateParse.default.mustParse("2013-02-01 00:00:00", TimeZone("MST", Duration.Zero), None).inUTC()
-/* 18.225 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
-/* 18.226 */        expectEqual("\"2013-02-01T07:00:00Z\"", "ts.toString()", "2013-02-01T07:00:00Z", ts.toString())
-/* 18.227 */        ts = DateParse.default.mustParse("Wed, 5 Jul 2017 16:28:13 -0700 MST", TimeZone("MST", Duration.Zero), None).inUTC()
-/* 18.228 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
-/* 18.229 */        expectEqual("\"2017-07-06T06:28:13Z\"", "ts.toString()", "2017-07-06T06:28:13Z", ts.toString())
-/* 18.230 */        ts = DateParse.default.parseIn("2013-02-01 00:00:00", TimeZone("MST", Duration.Zero), None).inTimeZone(TimeZone("MST", Duration.Zero))
-/* 18.231 */        expectEqual("\"MST\"", "ts.zone.toString()", "MST", ts.zone.toString())
-/* 18.232 */        expectEqual("\"2013-02-01T07:00:00Z\"", "ts.toString()", "2013-02-01T07:00:00Z", ts.toString())
-/* 18.233 */        ts = DateParse.default.parseIn("2013-02-01 00:00:00", TimeZone("MST", Duration.Zero), None).inUTC()
-/* 18.234 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
-/* 18.235 */        expectEqual("\"2013-02-01T07:00:00Z\"", "ts.toString()", "2013-02-01T07:00:00Z", ts.toString())
-/* 18.236 */        ts = DateParse.default.parseIn("18 January 2018", TimeZone("MST", Duration.Zero), None).inTimeZone(TimeZone("MST", Duration.Zero))
-/* 18.237 */        expectEqual("\"MST\"", "ts.zone.toString()", "MST", ts.zone.toString())
-/* 18.238 */        expectEqual("\"2018-01-18T07:00:00Z\"", "ts.toString()", "2018-01-18T07:00:00Z", ts.toString())
-/* 18.239 */        ts = DateParse.default.parseLocal("18 January 2018", None).inTimeZone(TimeZone("MST", Duration.Zero))
-/* 18.240 */        expectEqual("\"MST\"", "ts.zone.toString()", "MST", ts.zone.toString())
-/* 18.241 */        expectEqual("\"2018-01-17T16:00:00Z\"", "ts.toString()", "2018-01-17T16:00:00Z", ts.toString())
-/* 18.242 */        ts = DateParse.default.parseIn("2013-04-01 00:00:00", TimeZone("MDT", Duration.Zero), None).inTimeZone(TimeZone("MDT", Duration.Zero))
-/* 18.243 */        expectEqual("\"MDT\"", "ts.zone.toString()", "MDT", ts.zone.toString())
-/* 18.244 */        expectEqual("\"2013-04-01T06:00:00Z\"", "ts.toString()", "2013-04-01T06:00:00Z", ts.toString())
-/* 18.245 */        ts = DateParse.default.mustParse("Mon Jan _2 15:04:05 MST 2006", TimeZone.UTC, None).inUTC()
-/* 18.246 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
-/* 18.247 */        expectEqual("\"2006-01-02T22:04:05Z\"", "ts.toString()", "2006-01-02T22:04:05Z", ts.toString())
-/* 18.248 */        ts = DateParse.default.mustParse("Mon Jan 2 15:04:05 MST 2006", None, None).inUTC()
-/* 18.249 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
-/* 18.250 */        expectEqual("\"2006-01-02T22:04:05Z\"", "ts.toString()", "2006-01-02T22:04:05Z", ts.toString())
-/* 18.251 */        ts = DateParse.default.mustParse("Monday, 02-Jan-06 15:04:05 MST", None, None).inUTC()
-/* 18.252 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
-/* 18.253 */        expectEqual("\"2006-01-02T22:04:05Z\"", "ts.toString()", "2006-01-02T22:04:05Z", ts.toString())
-/* 18.254 */        ts = DateParse.default.mustParse("Monday, 02-Jan-06 15:04:05 MST", None, None).inUTC()
-/* 18.255 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
-/* 18.256 */        expectEqual("\"2006-01-02T22:04:05Z\"", "ts.toString()", "2006-01-02T22:04:05Z", ts.toString())
-/* 18.257 */        let _ = try {
-/* 18.258 */            try {
-/* 18.259 */                DateParse.default.parseIn("INVALID", TimeZone("MST", Duration.Zero), None)
-/* 18.260 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.261 */                None < Exception >
-/* 18.262 */            } catch(e: Exception) {
-/* 18.263 */                e
-/* 18.264 */            }
-/* 18.265 */        } catch(e: Exception) {
-/* 18.266 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.267 */                throw e
-/* 18.268 */            }
-/* 18.269 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.270 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.271 */            None < Exception >
-/* 18.272 */        }
-/* 18.273 */        
-/* 18.274 */        let _ = try {
-/* 18.275 */            try {
-/* 18.276 */                DateParse.default.parseLocal("INVALID", None)
-/* 18.277 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.278 */                None < Exception >
-/* 18.279 */            } catch(e: Exception) {
-/* 18.280 */                e
-/* 18.281 */            }
-/* 18.282 */        } catch(e: Exception) {
-/* 18.283 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.284 */                throw e
-/* 18.285 */            }
-/* 18.286 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.287 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.288 */            None < Exception >
-/* 18.289 */        }
-/* 18.290 */        
-/* 18.291 */    }
-/* 18.292 */    
-/* 18.293 */    @Attribute[TestCase_6]
-/* 18.294 */    public func testPreferMonthFirst(): Unit {
-/* 18.295 */        var ts = DateParse.default.parseAny("04/02/2014 04:08:09 +0000 UTC", None, None)
-/* 18.296 */        expectEqual("\"2014-04-02T04:08:09Z\"", "ts.toString()", "2014-04-02T04:08:09Z", ts.toString())
-/* 18.297 */        let preferMonthFirstTrue = ParserOptions.preferMonthFirst(true)
-/* 18.298 */        ts = DateParse.default.parseAny("04/02/2014 04:08:09 +0000 UTC", None,[preferMonthFirstTrue])
-/* 18.299 */        expectEqual("\"2014-04-02T04:08:09Z\"", "ts.toString()", "2014-04-02T04:08:09Z", ts.toString())
-/* 18.300 */        let preferMonthFirstFalse = ParserOptions.preferMonthFirst(false)
-/* 18.301 */        ts = DateParse.default.parseAny("04/02/2014 04:08:09 +0000 UTC", None,[preferMonthFirstFalse])
-/* 18.302 */        expectEqual("\"2014-02-04T04:08:09Z\"", "ts.toString()", "2014-02-04T04:08:09Z", ts.toString())
-/* 18.303 */    }
-/* 18.304 */    
-/* 18.305 */    @Attribute[TestCase_7]
-/* 18.306 */    public func testRetryAmbiguousDateWithSwap(): Unit {
+/* 18.115 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.116 */            None < Exception >
+/* 18.117 */        }
+/* 18.118 */        
+/* 18.119 */    }
+/* 18.120 */    
+/* 18.121 */    @Attribute[TestCase_3]
+/* 18.122 */    public func testParseLayout(): Unit {
+/* 18.123 */        for(item in testLayouts) {
+/* 18.124 */            var ts: String = DateParse.default.parseFormat(item[0], None, None)
+/* 18.125 */            expectEqual("ts", "item[1]", ts, item[1])
+/* 18.126 */        }
+/* 18.127 */        let _ = try {
+/* 18.128 */            try {
+/* 18.129 */                DateParse.default.parseFormat("3", None, None)
+/* 18.130 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.131 */                None < Exception >
+/* 18.132 */            } catch(e: Exception) {
+/* 18.133 */                if(e is AssertException) {
+/* 18.134 */                    throw e
+/* 18.135 */                }
+/* 18.136 */                if(e is AssertIntermediateException) {
+/* 18.137 */                    throw e
+/* 18.138 */                }
+/* 18.139 */                e
+/* 18.140 */            }
+/* 18.141 */        } catch(e: Exception) {
+/* 18.142 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.143 */                throw e
+/* 18.144 */            }
+/* 18.145 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.146 */            None < Exception >
+/* 18.147 */        }
+/* 18.148 */        
+/* 18.149 */        let _ = try {
+/* 18.150 */            try {
+/* 18.151 */                DateParse.default.parseFormat("hello", None, None)
+/* 18.152 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.153 */                None < Exception >
+/* 18.154 */            } catch(e: Exception) {
+/* 18.155 */                if(e is AssertException) {
+/* 18.156 */                    throw e
+/* 18.157 */                }
+/* 18.158 */                if(e is AssertIntermediateException) {
+/* 18.159 */                    throw e
+/* 18.160 */                }
+/* 18.161 */                e
+/* 18.162 */            }
+/* 18.163 */        } catch(e: Exception) {
+/* 18.164 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.165 */                throw e
+/* 18.166 */            }
+/* 18.167 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.168 */            None < Exception >
+/* 18.169 */        }
+/* 18.170 */        
+/* 18.171 */        let _ = try {
+/* 18.172 */            try {
+/* 18.173 */                DateParse.default.parseFormat("2009-15-12T22:15Z", None, None)
+/* 18.174 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.175 */                None < Exception >
+/* 18.176 */            } catch(e: Exception) {
+/* 18.177 */                if(e is AssertException) {
+/* 18.178 */                    throw e
+/* 18.179 */                }
+/* 18.180 */                if(e is AssertIntermediateException) {
+/* 18.181 */                    throw e
+/* 18.182 */                }
+/* 18.183 */                e
+/* 18.184 */            }
+/* 18.185 */        } catch(e: Exception) {
+/* 18.186 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.187 */                throw e
+/* 18.188 */            }
+/* 18.189 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.190 */            None < Exception >
+/* 18.191 */        }
+/* 18.192 */        
+/* 18.193 */        let _ = try {
+/* 18.194 */            try {
+/* 18.195 */                DateParse.default.parseFormat("5,000-9,999", None, None)
+/* 18.196 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.197 */                None < Exception >
+/* 18.198 */            } catch(e: Exception) {
+/* 18.199 */                if(e is AssertException) {
+/* 18.200 */                    throw e
+/* 18.201 */                }
+/* 18.202 */                if(e is AssertIntermediateException) {
+/* 18.203 */                    throw e
+/* 18.204 */                }
+/* 18.205 */                e
+/* 18.206 */            }
+/* 18.207 */        } catch(e: Exception) {
+/* 18.208 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.209 */                throw e
+/* 18.210 */            }
+/* 18.211 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.212 */            None < Exception >
+/* 18.213 */        }
+/* 18.214 */        
+/* 18.215 */        let _ = try {
+/* 18.216 */            try {
+/* 18.217 */                DateParse.default.parseFormat("2019-05-29T08:41-047", None, None)
+/* 18.218 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.219 */                None < Exception >
+/* 18.220 */            } catch(e: Exception) {
+/* 18.221 */                if(e is AssertException) {
+/* 18.222 */                    throw e
+/* 18.223 */                }
+/* 18.224 */                if(e is AssertIntermediateException) {
+/* 18.225 */                    throw e
+/* 18.226 */                }
+/* 18.227 */                e
+/* 18.228 */            }
+/* 18.229 */        } catch(e: Exception) {
+/* 18.230 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.231 */                throw e
+/* 18.232 */            }
+/* 18.233 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.234 */            None < Exception >
+/* 18.235 */        }
+/* 18.236 */        
+/* 18.237 */    }
+/* 18.238 */    
+/* 18.239 */    @Attribute[TestCase_4]
+/* 18.240 */    public func testParseStrict(): Unit {
+/* 18.241 */        let testParseStrict = Array < String >(["03-03-14", "3.3.2014", "08.09.71", "3/5/2014", "3/5/2014", "08/08/71", "04/02/2014 04:08:09", "4/2/2014 04:08:09", "hello"])
+/* 18.242 */        for(item in testParseStrict) {
+/* 18.243 */            let _ = try {
+/* 18.244 */                try {
+/* 18.245 */                    DateParse.default.parseStrict(item, None, None)
+/* 18.246 */                    failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.247 */                    None < Exception >
+/* 18.248 */                } catch(e: Exception) {
+/* 18.249 */                    if(e is AssertException) {
+/* 18.250 */                        throw e
+/* 18.251 */                    }
+/* 18.252 */                    if(e is AssertIntermediateException) {
+/* 18.253 */                        throw e
+/* 18.254 */                    }
+/* 18.255 */                    e
+/* 18.256 */                }
+/* 18.257 */            } catch(e: Exception) {
+/* 18.258 */                if(e is AssertException || e is AssertIntermediateException) {
+/* 18.259 */                    throw e
+/* 18.260 */                }
+/* 18.261 */                expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.262 */                None < Exception >
+/* 18.263 */            }
+/* 18.264 */            
+/* 18.265 */        }
+/* 18.266 */        expectEqual("DateParse.default.parseStrict(\"2009-08-12T22:15Z\", None, None).toString()", "\"2009-08-12T22:15:00Z\"", DateParse.default.parseStrict("2009-08-12T22:15Z", None, None).toString(), "2009-08-12T22:15:00Z")
+/* 18.267 */    }
+/* 18.268 */    
+/* 18.269 */    @Attribute[TestCase_5]
+/* 18.270 */    public func testParseInLocation(): Unit {
+/* 18.271 */        var ts = DateParse.default.mustParse("2013-02-01 00:00:00", TimeZone.UTC, None)
+/* 18.272 */        expectEqual("\"GMT\"", "ts.zone.toString()", "GMT", ts.zone.toString())
+/* 18.273 */        expectEqual("\"2013-02-01T00:00:00Z\"", "ts.toString()", "2013-02-01T00:00:00Z", ts.toString())
+/* 18.274 */        ts = DateParse.default.mustParse("2013-02-01 00:00:00", TimeZone("MST", Duration.Zero), None).inUTC()
+/* 18.275 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
+/* 18.276 */        expectEqual("\"2013-02-01T07:00:00Z\"", "ts.toString()", "2013-02-01T07:00:00Z", ts.toString())
+/* 18.277 */        ts = DateParse.default.mustParse("Wed, 5 Jul 2017 16:28:13 -0700 MST", TimeZone("MST", Duration.Zero), None).inUTC()
+/* 18.278 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
+/* 18.279 */        expectEqual("\"2017-07-06T06:28:13Z\"", "ts.toString()", "2017-07-06T06:28:13Z", ts.toString())
+/* 18.280 */        ts = DateParse.default.parseIn("2013-02-01 00:00:00", TimeZone("MST", Duration.Zero), None).inTimeZone(TimeZone("MST", Duration.Zero))
+/* 18.281 */        expectEqual("\"MST\"", "ts.zone.toString()", "MST", ts.zone.toString())
+/* 18.282 */        expectEqual("\"2013-02-01T07:00:00Z\"", "ts.toString()", "2013-02-01T07:00:00Z", ts.toString())
+/* 18.283 */        ts = DateParse.default.parseIn("2013-02-01 00:00:00", TimeZone("MST", Duration.Zero), None).inUTC()
+/* 18.284 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
+/* 18.285 */        expectEqual("\"2013-02-01T07:00:00Z\"", "ts.toString()", "2013-02-01T07:00:00Z", ts.toString())
+/* 18.286 */        ts = DateParse.default.parseIn("18 January 2018", TimeZone("MST", Duration.Zero), None).inTimeZone(TimeZone("MST", Duration.Zero))
+/* 18.287 */        expectEqual("\"MST\"", "ts.zone.toString()", "MST", ts.zone.toString())
+/* 18.288 */        expectEqual("\"2018-01-18T07:00:00Z\"", "ts.toString()", "2018-01-18T07:00:00Z", ts.toString())
+/* 18.289 */        ts = DateParse.default.parseLocal("18 January 2018", None).inTimeZone(TimeZone("MST", Duration.Zero))
+/* 18.290 */        expectEqual("\"MST\"", "ts.zone.toString()", "MST", ts.zone.toString())
+/* 18.291 */        expectEqual("\"2018-01-17T16:00:00Z\"", "ts.toString()", "2018-01-17T16:00:00Z", ts.toString())
+/* 18.292 */        ts = DateParse.default.parseIn("2013-04-01 00:00:00", TimeZone("MDT", Duration.Zero), None).inTimeZone(TimeZone("MDT", Duration.Zero))
+/* 18.293 */        expectEqual("\"MDT\"", "ts.zone.toString()", "MDT", ts.zone.toString())
+/* 18.294 */        expectEqual("\"2013-04-01T06:00:00Z\"", "ts.toString()", "2013-04-01T06:00:00Z", ts.toString())
+/* 18.295 */        ts = DateParse.default.mustParse("Mon Jan _2 15:04:05 MST 2006", TimeZone.UTC, None).inUTC()
+/* 18.296 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
+/* 18.297 */        expectEqual("\"2006-01-02T22:04:05Z\"", "ts.toString()", "2006-01-02T22:04:05Z", ts.toString())
+/* 18.298 */        ts = DateParse.default.mustParse("Mon Jan 2 15:04:05 MST 2006", None, None).inUTC()
+/* 18.299 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
+/* 18.300 */        expectEqual("\"2006-01-02T22:04:05Z\"", "ts.toString()", "2006-01-02T22:04:05Z", ts.toString())
+/* 18.301 */        ts = DateParse.default.mustParse("Monday, 02-Jan-06 15:04:05 MST", None, None).inUTC()
+/* 18.302 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
+/* 18.303 */        expectEqual("\"2006-01-02T22:04:05Z\"", "ts.toString()", "2006-01-02T22:04:05Z", ts.toString())
+/* 18.304 */        ts = DateParse.default.mustParse("Monday, 02-Jan-06 15:04:05 MST", None, None).inUTC()
+/* 18.305 */        expectEqual("\"UTC\"", "ts.zone.toString()", "UTC", ts.zone.toString())
+/* 18.306 */        expectEqual("\"2006-01-02T22:04:05Z\"", "ts.toString()", "2006-01-02T22:04:05Z", ts.toString())
 /* 18.307 */        let _ = try {
 /* 18.308 */            try {
-/* 18.309 */                DateParse.default.parseAny("13/02/2014 04:08:09 +0000 UTC", None, None)
-/* 18.310 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
+/* 18.309 */                DateParse.default.parseIn("INVALID", TimeZone("MST", Duration.Zero), None)
+/* 18.310 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
 /* 18.311 */                None < Exception >
 /* 18.312 */            } catch(e: Exception) {
-/* 18.313 */                e
-/* 18.314 */            }
-/* 18.315 */        } catch(e: Exception) {
-/* 18.316 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.317 */                throw e
-/* 18.318 */            }
-/* 18.319 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.320 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.321 */            None < Exception >
-/* 18.322 */        }
-/* 18.323 */        
-/* 18.324 */        let retryAmbiguousDateWithSwapFalse = ParserOptions.retryAmbiguousDateWithSwap(false)
-/* 18.325 */        let _ = try {
-/* 18.326 */            try {
-/* 18.327 */                DateParse.default.parseAny("13/02/2014 04:08:09 +0000 UTC", None,[retryAmbiguousDateWithSwapFalse])
-/* 18.328 */                failExpect("@ExpectThrows" + ": Expected '" + "Exception" + "' was not caught.")
-/* 18.329 */                None < Exception >
-/* 18.330 */            } catch(e: Exception) {
-/* 18.331 */                e
-/* 18.332 */            }
-/* 18.333 */        } catch(e: Exception) {
-/* 18.334 */            if(e is AssertException || e is AssertIntermediateException) {
-/* 18.335 */                throw e
-/* 18.336 */            }
-/* 18.337 */            let message = "@ExpectThrows" + "(" + "Exception" + ")"
-/* 18.338 */            expectCaughtUnexpectedE(message, "Exception", e.toString())
-/* 18.339 */            None < Exception >
-/* 18.340 */        }
-/* 18.341 */        
-/* 18.342 */        let retryAmbiguousDateWithSwapTrue = ParserOptions.retryAmbiguousDateWithSwap(true)
-/* 18.343 */        var ts = DateParse.default.parseAny("13/02/2014 04:08:09 +0000 UTC", None,[retryAmbiguousDateWithSwapTrue])
-/* 18.344 */        expectEqual("\"2014-02-13T04:08:09Z\"", "ts.toString()", "2014-02-13T04:08:09Z", ts.toString())
-/* 18.345 */    }
-/* 18.346 */    
-/* 18.347 */    init() {
-/* 18.348 */    }
-/* 18.349 */    private func classConfiguration(): Configuration {
-/* 18.350 */        let configuration = Configuration()
-/* 18.351 */        
-/* 18.352 */        return configuration
-/* 18.353 */    }
-/* 18.354 */    public override func asTestSuite(): TestSuite {
-/* 18.355 */        
-/* 18.356 */        let suiteConfiguration = classConfiguration()
-/* 18.357 */        let suiteBuilder = TestSuite.builder("DateParseTest").configure(suiteConfiguration)
-/* 18.358 */        let m___ = TimeNow()
-/* 18.359 */        suiteConfiguration.set < Measurement >("measurement", m___)
-/* 18.360 */        
-/* 18.361 */        { => let caseConfig = Configuration()
-/* 18.362 */            
-/* 18.363 */            let testOneTestFunc = { => testOne();() }
-/* 18.364 */            suiteBuilder.add(
-/* 18.365 */            UnitTestCase.create(
-/* 18.366 */            "testOne",
-/* 18.367 */            configuration: caseConfig,
-/* 18.368 */            body: testOneTestFunc
-/* 18.369 */            )
-/* 18.370 */            )
-/* 18.371 */            
-/* 18.372 */        }()
-/* 18.373 */        
-/* 18.374 */        
-/* 18.375 */        { => let caseConfig = Configuration()
-/* 18.376 */            
-/* 18.377 */            let testParseMainInputsTestFunc = { => testParseMainInputs();() }
-/* 18.378 */            suiteBuilder.add(
-/* 18.379 */            UnitTestCase.create(
-/* 18.380 */            "testParseMainInputs",
-/* 18.381 */            configuration: caseConfig,
-/* 18.382 */            body: testParseMainInputsTestFunc
-/* 18.383 */            )
-/* 18.384 */            )
-/* 18.385 */            
-/* 18.386 */        }()
-/* 18.387 */        
+/* 18.313 */                if(e is AssertException) {
+/* 18.314 */                    throw e
+/* 18.315 */                }
+/* 18.316 */                if(e is AssertIntermediateException) {
+/* 18.317 */                    throw e
+/* 18.318 */                }
+/* 18.319 */                e
+/* 18.320 */            }
+/* 18.321 */        } catch(e: Exception) {
+/* 18.322 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.323 */                throw e
+/* 18.324 */            }
+/* 18.325 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.326 */            None < Exception >
+/* 18.327 */        }
+/* 18.328 */        
+/* 18.329 */        let _ = try {
+/* 18.330 */            try {
+/* 18.331 */                DateParse.default.parseLocal("INVALID", None)
+/* 18.332 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.333 */                None < Exception >
+/* 18.334 */            } catch(e: Exception) {
+/* 18.335 */                if(e is AssertException) {
+/* 18.336 */                    throw e
+/* 18.337 */                }
+/* 18.338 */                if(e is AssertIntermediateException) {
+/* 18.339 */                    throw e
+/* 18.340 */                }
+/* 18.341 */                e
+/* 18.342 */            }
+/* 18.343 */        } catch(e: Exception) {
+/* 18.344 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.345 */                throw e
+/* 18.346 */            }
+/* 18.347 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.348 */            None < Exception >
+/* 18.349 */        }
+/* 18.350 */        
+/* 18.351 */    }
+/* 18.352 */    
+/* 18.353 */    @Attribute[TestCase_6]
+/* 18.354 */    public func testPreferMonthFirst(): Unit {
+/* 18.355 */        var ts = DateParse.default.parseAny("04/02/2014 04:08:09 +0000 UTC", None, None)
+/* 18.356 */        expectEqual("\"2014-04-02T04:08:09Z\"", "ts.toString()", "2014-04-02T04:08:09Z", ts.toString())
+/* 18.357 */        let preferMonthFirstTrue = ParserOptions.preferMonthFirst(true)
+/* 18.358 */        ts = DateParse.default.parseAny("04/02/2014 04:08:09 +0000 UTC", None,[preferMonthFirstTrue])
+/* 18.359 */        expectEqual("\"2014-04-02T04:08:09Z\"", "ts.toString()", "2014-04-02T04:08:09Z", ts.toString())
+/* 18.360 */        let preferMonthFirstFalse = ParserOptions.preferMonthFirst(false)
+/* 18.361 */        ts = DateParse.default.parseAny("04/02/2014 04:08:09 +0000 UTC", None,[preferMonthFirstFalse])
+/* 18.362 */        expectEqual("\"2014-02-04T04:08:09Z\"", "ts.toString()", "2014-02-04T04:08:09Z", ts.toString())
+/* 18.363 */    }
+/* 18.364 */    
+/* 18.365 */    @Attribute[TestCase_7]
+/* 18.366 */    public func testRetryAmbiguousDateWithSwap(): Unit {
+/* 18.367 */        let _ = try {
+/* 18.368 */            try {
+/* 18.369 */                DateParse.default.parseAny("13/02/2014 04:08:09 +0000 UTC", None, None)
+/* 18.370 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.371 */                None < Exception >
+/* 18.372 */            } catch(e: Exception) {
+/* 18.373 */                if(e is AssertException) {
+/* 18.374 */                    throw e
+/* 18.375 */                }
+/* 18.376 */                if(e is AssertIntermediateException) {
+/* 18.377 */                    throw e
+/* 18.378 */                }
+/* 18.379 */                e
+/* 18.380 */            }
+/* 18.381 */        } catch(e: Exception) {
+/* 18.382 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.383 */                throw e
+/* 18.384 */            }
+/* 18.385 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.386 */            None < Exception >
+/* 18.387 */        }
 /* 18.388 */        
-/* 18.389 */        { => let caseConfig = Configuration()
-/* 18.390 */            
-/* 18.391 */            let testParseTestInputsTestFunc = { => testParseTestInputs();() }
-/* 18.392 */            suiteBuilder.add(
-/* 18.393 */            UnitTestCase.create(
-/* 18.394 */            "testParseTestInputs",
-/* 18.395 */            configuration: caseConfig,
-/* 18.396 */            body: testParseTestInputsTestFunc
-/* 18.397 */            )
-/* 18.398 */            )
-/* 18.399 */            
-/* 18.400 */        }()
-/* 18.401 */        
-/* 18.402 */        
-/* 18.403 */        { => let caseConfig = Configuration()
-/* 18.404 */            
-/* 18.405 */            let testParseLayoutTestFunc = { => testParseLayout();() }
-/* 18.406 */            suiteBuilder.add(
-/* 18.407 */            UnitTestCase.create(
-/* 18.408 */            "testParseLayout",
-/* 18.409 */            configuration: caseConfig,
-/* 18.410 */            body: testParseLayoutTestFunc
-/* 18.411 */            )
-/* 18.412 */            )
-/* 18.413 */            
-/* 18.414 */        }()
-/* 18.415 */        
-/* 18.416 */        
-/* 18.417 */        { => let caseConfig = Configuration()
-/* 18.418 */            
-/* 18.419 */            let testParseStrictTestFunc = { => testParseStrict();() }
-/* 18.420 */            suiteBuilder.add(
-/* 18.421 */            UnitTestCase.create(
-/* 18.422 */            "testParseStrict",
-/* 18.423 */            configuration: caseConfig,
-/* 18.424 */            body: testParseStrictTestFunc
-/* 18.425 */            )
-/* 18.426 */            )
-/* 18.427 */            
-/* 18.428 */        }()
-/* 18.429 */        
-/* 18.430 */        
-/* 18.431 */        { => let caseConfig = Configuration()
-/* 18.432 */            
-/* 18.433 */            let testParseInLocationTestFunc = { => testParseInLocation();() }
-/* 18.434 */            suiteBuilder.add(
-/* 18.435 */            UnitTestCase.create(
-/* 18.436 */            "testParseInLocation",
-/* 18.437 */            configuration: caseConfig,
-/* 18.438 */            body: testParseInLocationTestFunc
-/* 18.439 */            )
-/* 18.440 */            )
-/* 18.441 */            
-/* 18.442 */        }()
-/* 18.443 */        
-/* 18.444 */        
-/* 18.445 */        { => let caseConfig = Configuration()
-/* 18.446 */            
-/* 18.447 */            let testPreferMonthFirstTestFunc = { => testPreferMonthFirst();() }
-/* 18.448 */            suiteBuilder.add(
-/* 18.449 */            UnitTestCase.create(
-/* 18.450 */            "testPreferMonthFirst",
-/* 18.451 */            configuration: caseConfig,
-/* 18.452 */            body: testPreferMonthFirstTestFunc
-/* 18.453 */            )
-/* 18.454 */            )
-/* 18.455 */            
-/* 18.456 */        }()
-/* 18.457 */        
-/* 18.458 */        
-/* 18.459 */        { => let caseConfig = Configuration()
-/* 18.460 */            
-/* 18.461 */            let testRetryAmbiguousDateWithSwapTestFunc = { => testRetryAmbiguousDateWithSwap();() }
-/* 18.462 */            suiteBuilder.add(
-/* 18.463 */            UnitTestCase.create(
-/* 18.464 */            "testRetryAmbiguousDateWithSwap",
-/* 18.465 */            configuration: caseConfig,
-/* 18.466 */            body: testRetryAmbiguousDateWithSwapTestFunc
-/* 18.467 */            )
-/* 18.468 */            )
-/* 18.469 */            
-/* 18.470 */        }()
-/* 18.471 */        
-/* 18.472 */        return suiteBuilder.build()
-/* 18.473 */    }
-/* 18.474 */}
-/* 18.475 */
-/* 18.476 */
-/* 18.477 */extend TestPackage {
-/* 18.478 */    @Attribute[TEST_REGISTER]
-/* 18.479 */    func registerDateParseTest() {
-/* 18.480 */        registerSuite({ => DateParseTest().asTestSuite() })
-/* 18.481 */    }
-/* 18.482 */}
-/* 18.483 */
+/* 18.389 */        let retryAmbiguousDateWithSwapFalse = ParserOptions.retryAmbiguousDateWithSwap(false)
+/* 18.390 */        let _ = try {
+/* 18.391 */            try {
+/* 18.392 */                DateParse.default.parseAny("13/02/2014 04:08:09 +0000 UTC", None,[retryAmbiguousDateWithSwapFalse])
+/* 18.393 */                failExpect("@ExpectThrows: Expected 'Exception' was not caught.")
+/* 18.394 */                None < Exception >
+/* 18.395 */            } catch(e: Exception) {
+/* 18.396 */                if(e is AssertException) {
+/* 18.397 */                    throw e
+/* 18.398 */                }
+/* 18.399 */                if(e is AssertIntermediateException) {
+/* 18.400 */                    throw e
+/* 18.401 */                }
+/* 18.402 */                e
+/* 18.403 */            }
+/* 18.404 */        } catch(e: Exception) {
+/* 18.405 */            if(e is AssertException || e is AssertIntermediateException) {
+/* 18.406 */                throw e
+/* 18.407 */            }
+/* 18.408 */            expectCaughtUnexpectedE("@ExpectThrows(Exception)", "Exception", e.toString())
+/* 18.409 */            None < Exception >
+/* 18.410 */        }
+/* 18.411 */        
+/* 18.412 */        let retryAmbiguousDateWithSwapTrue = ParserOptions.retryAmbiguousDateWithSwap(true)
+/* 18.413 */        var ts = DateParse.default.parseAny("13/02/2014 04:08:09 +0000 UTC", None,[retryAmbiguousDateWithSwapTrue])
+/* 18.414 */        expectEqual("\"2014-02-13T04:08:09Z\"", "ts.toString()", "2014-02-13T04:08:09Z", ts.toString())
+/* 18.415 */    }
+/* 18.416 */    
+/* 18.417 */    init() {
+/* 18.418 */    }
+/* 18.419 */    private func classConfiguration(): Configuration {
+/* 18.420 */        let configuration = Configuration()
+/* 18.421 */        
+/* 18.422 */        return configuration
+/* 18.423 */    }
+/* 18.424 */    public override func asTestSuite(): TestSuite {
+/* 18.425 */        
+/* 18.426 */        let suiteConfiguration = classConfiguration()
+/* 18.427 */        let suiteBuilder = TestSuite.builder("DateParseTest").configure(suiteConfiguration)
+/* 18.428 */        
+/* 18.429 */        { => let caseConfig = Configuration()
+/* 18.430 */            
+/* 18.431 */            let testOneTestFunc = { => testOne();() }
+/* 18.432 */            suiteBuilder.add(
+/* 18.433 */            UnitTestCase.create(
+/* 18.434 */            "testOne",
+/* 18.435 */            configuration: caseConfig,
+/* 18.436 */            body: testOneTestFunc
+/* 18.437 */            )
+/* 18.438 */            )
+/* 18.439 */            
+/* 18.440 */        }()
+/* 18.441 */        
+/* 18.442 */        
+/* 18.443 */        { => let caseConfig = Configuration()
+/* 18.444 */            
+/* 18.445 */            let testParseMainInputsTestFunc = { => testParseMainInputs();() }
+/* 18.446 */            suiteBuilder.add(
+/* 18.447 */            UnitTestCase.create(
+/* 18.448 */            "testParseMainInputs",
+/* 18.449 */            configuration: caseConfig,
+/* 18.450 */            body: testParseMainInputsTestFunc
+/* 18.451 */            )
+/* 18.452 */            )
+/* 18.453 */            
+/* 18.454 */        }()
+/* 18.455 */        
+/* 18.456 */        
+/* 18.457 */        { => let caseConfig = Configuration()
+/* 18.458 */            
+/* 18.459 */            let testParseTestInputsTestFunc = { => testParseTestInputs();() }
+/* 18.460 */            suiteBuilder.add(
+/* 18.461 */            UnitTestCase.create(
+/* 18.462 */            "testParseTestInputs",
+/* 18.463 */            configuration: caseConfig,
+/* 18.464 */            body: testParseTestInputsTestFunc
+/* 18.465 */            )
+/* 18.466 */            )
+/* 18.467 */            
+/* 18.468 */        }()
+/* 18.469 */        
+/* 18.470 */        
+/* 18.471 */        { => let caseConfig = Configuration()
+/* 18.472 */            
+/* 18.473 */            let testParseLayoutTestFunc = { => testParseLayout();() }
+/* 18.474 */            suiteBuilder.add(
+/* 18.475 */            UnitTestCase.create(
+/* 18.476 */            "testParseLayout",
+/* 18.477 */            configuration: caseConfig,
+/* 18.478 */            body: testParseLayoutTestFunc
+/* 18.479 */            )
+/* 18.480 */            )
+/* 18.481 */            
+/* 18.482 */        }()
+/* 18.483 */        
+/* 18.484 */        
+/* 18.485 */        { => let caseConfig = Configuration()
+/* 18.486 */            
+/* 18.487 */            let testParseStrictTestFunc = { => testParseStrict();() }
+/* 18.488 */            suiteBuilder.add(
+/* 18.489 */            UnitTestCase.create(
+/* 18.490 */            "testParseStrict",
+/* 18.491 */            configuration: caseConfig,
+/* 18.492 */            body: testParseStrictTestFunc
+/* 18.493 */            )
+/* 18.494 */            )
+/* 18.495 */            
+/* 18.496 */        }()
+/* 18.497 */        
+/* 18.498 */        
+/* 18.499 */        { => let caseConfig = Configuration()
+/* 18.500 */            
+/* 18.501 */            let testParseInLocationTestFunc = { => testParseInLocation();() }
+/* 18.502 */            suiteBuilder.add(
+/* 18.503 */            UnitTestCase.create(
+/* 18.504 */            "testParseInLocation",
+/* 18.505 */            configuration: caseConfig,
+/* 18.506 */            body: testParseInLocationTestFunc
+/* 18.507 */            )
+/* 18.508 */            )
+/* 18.509 */            
+/* 18.510 */        }()
+/* 18.511 */        
+/* 18.512 */        
+/* 18.513 */        { => let caseConfig = Configuration()
+/* 18.514 */            
+/* 18.515 */            let testPreferMonthFirstTestFunc = { => testPreferMonthFirst();() }
+/* 18.516 */            suiteBuilder.add(
+/* 18.517 */            UnitTestCase.create(
+/* 18.518 */            "testPreferMonthFirst",
+/* 18.519 */            configuration: caseConfig,
+/* 18.520 */            body: testPreferMonthFirstTestFunc
+/* 18.521 */            )
+/* 18.522 */            )
+/* 18.523 */            
+/* 18.524 */        }()
+/* 18.525 */        
+/* 18.526 */        
+/* 18.527 */        { => let caseConfig = Configuration()
+/* 18.528 */            
+/* 18.529 */            let testRetryAmbiguousDateWithSwapTestFunc = { => testRetryAmbiguousDateWithSwap();() }
+/* 18.530 */            suiteBuilder.add(
+/* 18.531 */            UnitTestCase.create(
+/* 18.532 */            "testRetryAmbiguousDateWithSwap",
+/* 18.533 */            configuration: caseConfig,
+/* 18.534 */            body: testRetryAmbiguousDateWithSwapTestFunc
+/* 18.535 */            )
+/* 18.536 */            )
+/* 18.537 */            
+/* 18.538 */        }()
+/* 18.539 */        
+/* 18.540 */        return suiteBuilder.build()
+/* 18.541 */    }
+/* 18.542 */    private func inheritedFromClassAnnotatedByTestTemplate < T >(): TestSuite where T <: TestClass {
+/* 18.543 */        throw Exception("Unreachable code")
+/* 18.544 */    }
+/* 18.545 */}
+/* 18.546 */
+/* 18.547 */
+/* 18.548 */interface TestPackageExtension_DateParseTest {
+/* 18.549 */    func registerDateParseTest(): Unit
+/* 18.550 */}
+/* 18.551 */extend TestPackage <: TestPackageExtension_DateParseTest {
+/* 18.552 */    @Attribute[TEST_REGISTER]
+/* 18.553 */    public func registerDateParseTest() {
+/* 18.554 */        registerSuite({ => DateParseTest().asTestSuite() })
+/* 18.555 */    }
+/* 18.556 */}
+/* 18.557 */
 /* ===== End of the Emit ===== */
