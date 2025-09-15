@@ -650,8 +650,7 @@ public class Parser{
             for(candidateZone in timeZones){
                 // 使用正则匹配时区
                 let regex = Regex(candidateZone)
-                let matcher = regex.matcher(formatString)
-                match (matcher.find()) {
+                match (regex.find(formatString)) {
                     case Some(_) => 
                         zone = candidateZone
                         break
@@ -681,13 +680,13 @@ public class Parser{
             while(index < _format.size) {
                 // 创建单个字符的字符串用于正则匹配
                 let charStr = String([_format[index]])
-                let matcher = regex.matcher(charStr)
-                match (matcher.fullMatch()) {
-                    case Some(_) => 
-                        j += 1  // 计算当前部分的总长度
-                        index = j + start
-                    case None => 
-                        break   // 遇到非匹配字符，结束循环
+                
+                // 使用 regex.matches() 替代 matcher.fullMatch()
+                if (regex.matches(charStr)) {
+                    j += 1  // 计算当前部分的总长度
+                    index = j + start
+                } else {
+                    break
                 }
             }
             
@@ -731,13 +730,11 @@ public class Parser{
                 
                 // 检查当前字符是否为字母或数字
                 let charStr = String([_format[index]])
-                let matcher = letterNumberRegex.matcher(charStr)
-                match (matcher.fullMatch()) {
-                    case Some(_) => 
-                        j += 1  // 计算当前部分的总长度
-                        index = j + start
-                    case None => 
-                        break   // 遇到非字母数字字符，结束循环
+                if (letterNumberRegex.matches(charStr)) {
+                    j += 1  // 计算当前部分的总长度
+                    index = j + start
+                }else{
+                    break   // 遇到非字母数字字符，结束循环
                 }
             }
             
@@ -877,7 +874,7 @@ public class Parser{
                 formatterList[_msi+0] = r'S'
                 // 移除多余的字符
                 for(_ in 0..(_mslen - 1)){
-                    formatterList.remove(_msi+1)
+                    formatterList.remove(at: _msi+1)
                 }
 
             }else if (_mslen >= 4 && _mslen <= 6) {
@@ -886,7 +883,7 @@ public class Parser{
                 formatterList[_msi+1] = r'S'
                 // 移除多余的字符
                 for(_ in 0..(_mslen - 2)){
-                    formatterList.remove(_msi+2)
+                    formatterList.remove(at: _msi+2)
                 }
 
             }else if (_mslen >= 7 && _mslen <= 9) {
@@ -896,7 +893,7 @@ public class Parser{
                 formatterList[_msi+2] = r'S'
                 // 移除多余的字符
                 for(_ in 0..(_mslen - 3)){
-                    formatterList.remove(_msi+3)
+                    formatterList.remove(at: _msi+3)
                 }
             }
 
@@ -1039,7 +1036,7 @@ public class Parser{
      */
     private func unifyWeek():Unit {
         for(day in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]){
-            _dateStr = Matcher(Regex(day, RegexOption().ignoreCase()),_dateStr).replaceAll(day)
+            _dateStr = Regex(day, RegexFlag.IgnoreCase).replaceAll(_dateStr, day)
         }
     }
 
@@ -1050,7 +1047,7 @@ public class Parser{
      */
     private func unifyMonth(): Unit {
         for(month in ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]){
-            _dateStr = Matcher(Regex(month, RegexOption().ignoreCase()),_dateStr).replaceAll(month)
+            _dateStr = Regex(month, RegexFlag.IgnoreCase).replaceAll(_dateStr, month)
         }
     }
 
@@ -1060,7 +1057,7 @@ public class Parser{
      * 确保年份表示方式的一致性
      */
     private func unifyYear(): Unit {
-        _dateStr = Matcher(Regex("'", RegexOption().ignoreCase()),_dateStr).replaceAll("")
+        _dateStr = Regex("'", RegexFlag.IgnoreCase).replaceAll(_dateStr, "")
     }
 
     /**
@@ -1078,7 +1075,7 @@ public class Parser{
     private func unifyAMPMAT(str: String): String {
         var tempStr = str
         for(item in ["AM", "PM", "AT"]){
-            tempStr = Matcher(Regex(item, RegexOption().ignoreCase()),tempStr).replaceAll(item)
+            tempStr = Regex(item, RegexFlag.IgnoreCase).replaceAll(tempStr, item)
         }
         return tempStr
     }
@@ -1096,17 +1093,17 @@ public class Parser{
      */
     private func unifyFraction():Unit{
        // 使用正则表达式匹配时间小数秒部分 - 冒号后跟1-2个数字，然后是小数点和任意数字
-        let matcher = Matcher(Regex(":(\\d{1,2})\\.(\\d+)", RegexOption().ignoreCase()),_dateStr)
+        let regex = Regex(":(\\d{1,2})\\.(\\d+)", RegexFlag.IgnoreCase)
     
-        match (matcher.find()) {
+        match (regex.find(_dateStr, group: true)) {
             case Some(matchData) => 
                 // 找到匹配项
                 // 获取小数点位置
                 let position = matchData.matchPosition()
-                let dotIndex = position.start + matchData.matchStr(1).size + 1 // +1是冒号到小数点的偏移
+                let dotIndex = position.start + matchData.matchString(1).size + 1 // +1是冒号到小数点的偏移
                 
                 // 获取小数部分
-                let fractionPart = matchData.matchStr(2)
+                let fractionPart = matchData.matchString(2)
                 let length = fractionPart.size
                 
                 // 根据小数位长度确定需要补充的零数量
@@ -1165,21 +1162,16 @@ public class Parser{
     
         // 第一步：处理多个GMT的情况
         let gmtRegex = Regex("GMT")
-        let matcher = gmtRegex.matcher(result)
-        
-        // 检查是否有多个GMT出现
-        match (matcher.findAll()) {
-            case Some(matches) =>
-                if (matches.size > 1) {
-                    // 找到第一个GMT的位置
-                    let firstGmtPos = matches[0].matchPosition().start
-                    
-                    // 创建一个新的字符串，保留第一个GMT，删除其他GMT
-                    var newResult = result[0..firstGmtPos + 3] // 保留到第一个GMT结束
-                    newResult += result[firstGmtPos + 3..].replace("GMT", "") // 删除后面的GMT
-                    result = newResult
-                }
-            case None => ()
+        let gmtArray = gmtRegex.findAll(result)
+
+        if (gmtArray.size > 1) {
+            // 找到第一个GMT的位置
+            let firstGmtPos = gmtArray[0].matchPosition().start
+            
+            // 创建一个新的字符串，保留第一个GMT，删除其他GMT
+            var newResult = result[0..firstGmtPos + 3] // 保留到第一个GMT结束
+            newResult += result[firstGmtPos + 3..].replace("GMT", "") // 删除后面的GMT
+            result = newResult
         }
         
         // 第二步：处理除GMT外的其他时区标识
@@ -1199,13 +1191,12 @@ public class Parser{
         if (zonePattern != "") {
             // 创建时区匹配正则表达式
             let zoneRegex = Regex(zonePattern)
-            let zoneMatcher = zoneRegex.matcher(result)
             
             // 找到第一个时区标识
-            match (zoneMatcher.find()) {
+            match (zoneRegex.find(result)) {
                 case Some(v) =>
                     // 获取匹配的时区
-                    let matchedZone = v.matchStr()
+                    let matchedZone = v.matchString()
                     
                     // 如果找到了时区标识，从字符串中删除它
                     // 注意：在实际应用中，可能需要保留这个时区而删除其他时区
@@ -1259,12 +1250,12 @@ public class Parser{
                 // 根据偏移量长度，插入冒号使其符合标准格式
                 if (length == 4) {
                     // 对于4位数偏移量(如+0800)，在小时和分钟之间插入冒号
-                    runeList.insert(_offseti + 3, r':')
+                    runeList.add(r':', at: _offseti + 3)
                     length += 1
                 }else if (length == 6) {
                     // 对于6位数偏移量(如+080000)，在小时、分钟和秒之间插入冒号
-                    runeList.insert(_offseti + 3, r':')
-                    runeList.insert(_offseti + 6, r':')
+                    runeList.add(r':', at: _offseti + 3)
+                    runeList.add(r':', at: _offseti + 6)
                     length += 2
                 }
 
@@ -1277,21 +1268,22 @@ public class Parser{
                     // 用标准GMT偏移表示替换原始偏移量
                     var addition = 0
                     for(c in gmtOffsetValue){
-                        runeList.set(_offseti + addition, Rune(c))
+                        runeList.remove(at: _offseti + addition)
+                        runeList.add(Rune(c), at: _offseti + addition)
                         addition += 1
                     }
 
                     // 在偏移量前插入GMT前缀
-                    runeList.insert(_offseti, r'T')
-                    runeList.insert(_offseti, r'M')
-                    runeList.insert(_offseti, r'G')
+                    runeList.add(r'T', at: _offseti)
+                    runeList.add(r'M', at: _offseti)
+                    runeList.add(r'G', at: _offseti)
                     _dateStr = String(runeList)
 
                 }else {
                     // 不存在时区信息（默认的是UTC），直接在偏移量前添加GMT前缀
-                    runeList.insert(_offseti, r'T')
-                    runeList.insert(_offseti, r'M')
-                    runeList.insert(_offseti, r'G')
+                    runeList.add(r'T', at: _offseti)
+                    runeList.add(r'M', at: _offseti)
+                    runeList.add(r'G', at: _offseti)
                     _dateStr = String(runeList)
                 }
             }else if (_dateStr[offset] == b':') {
@@ -1316,21 +1308,22 @@ public class Parser{
                     // 用标准GMT偏移表示替换原始偏移量
                     var addition = 0
                     for(c in gmtOffsetValue){
-                        runeList.set(_offseti + addition, Rune(c))
+                        runeList.remove(at: _offseti + addition)
+                        runeList.add(Rune(c), at: _offseti + addition)
                         addition += 1
                     }
 
                     // 在偏移量前插入GMT前缀
-                    runeList.insert(_offseti, r'T')
-                    runeList.insert(_offseti, r'M')
-                    runeList.insert(_offseti, r'G')
+                    runeList.add(r'T', at: _offseti)
+                    runeList.add(r'M', at: _offseti)
+                    runeList.add(r'G', at: _offseti)
                     _dateStr = String(runeList)
 
                 }else {
                     // 不存在时区信息，直接在偏移量前添加GMT前缀
-                    runeList.insert(_offseti, r'T')
-                    runeList.insert(_offseti, r'M')
-                    runeList.insert(_offseti, r'G')
+                    runeList.add(r'T', at: _offseti)
+                    runeList.add(r'M', at: _offseti)
+                    runeList.add(r'G', at: _offseti)
                     _dateStr = String(runeList)
                 }
             }
@@ -1345,20 +1338,20 @@ public class Parser{
                 // 处理原时区标识符：先删除原有时区
                 let dateStrList = ArrayList<Rune>(_dateStr.toRuneArray())
                 for(_ in 0..zone.size){
-                    dateStrList.remove(zoneIndex)
+                    dateStrList.remove(at: zoneIndex)
                 }
 
                 // 从后向前插入GMT偏移表示，确保顺序正确
                 var counter = gmtOffsetValue.size - 1
                 while(counter >= 0){
-                    dateStrList.insert(zoneIndex, Rune(gmtOffsetValue[counter]))
+                    dateStrList.add(Rune(gmtOffsetValue[counter]), at: zoneIndex)
                     counter -= 1
                 }
 
                 // 最后在偏移量前添加GMT前缀
-                dateStrList.insert(zoneIndex, r'T')
-                dateStrList.insert(zoneIndex, r'M')
-                dateStrList.insert(zoneIndex, r'G')
+                dateStrList.add(r'T', at: zoneIndex)
+                dateStrList.add(r'M', at: zoneIndex)
+                dateStrList.add(r'G', at: zoneIndex)
                 _dateStr = String(dateStrList)
             }
         }
@@ -1385,9 +1378,9 @@ public class Parser{
             zonePattern += zone
             first = false
         }
-        let matcher = Matcher(Regex(zonePattern), _dateStr)
-        
-        match (matcher.find()) {
+
+        let regex = Regex(zonePattern)
+        match (regex.find(_dateStr)) {
             case None => 
                 if (_loc != TimeZone.Local) {
                     if (_offseti != 0) {
@@ -1452,7 +1445,7 @@ public class Parser{
      */
     public func lowercaseH():Unit {
         if (_dateStr.contains('AM') || _dateStr.contains('PM')) {
-            _format = Matcher(Regex("H"), String(_format)).replaceAll("h").toRuneArray()
+            _format = Regex("H").replaceAll(String(_format),"h").toRuneArray()
         }
     }
 
@@ -1464,7 +1457,7 @@ public class Parser{
      * 但可能与其他时区表示冲突，因此需要统一处理
      */
     private func removeZ():Unit {
-        _dateStr = Matcher(Regex("Z"), _dateStr).replace("")
+        _dateStr = Regex("Z").replace(_dateStr, "")
     }
 
     /**
