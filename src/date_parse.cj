@@ -710,7 +710,7 @@ public class DateParse{
                             if (i > 3) {
                                 var month = ArrayList<Rune>()
                                 for(index in 0..i){
-                                    month.append(Rune(standardDateStr[index]).toLowerCase())
+                                    month.add(Rune(standardDateStr[index]).toLowerCase())
                                 }
 
                                 if (p.isMonthFull(String(month))) {
@@ -726,7 +726,7 @@ public class DateParse{
                             }else {
                                 var maybeDay = ArrayList<Rune>()
                                 for(index in 0..i){
-                                    maybeDay.append(Rune(standardDateStr[index]).toLowerCase())
+                                    maybeDay.add(Rune(standardDateStr[index]).toLowerCase())
                                 }
 
                                 if (p.isDay(String(maybeDay))) {
@@ -1868,7 +1868,7 @@ public class DateParse{
     private func dateStrPretreatment(str: String): String{
 
         // 处理月份
-        var result = Matcher(Regex("sept[ .]", RegexOption().ignoreCase()), str).replaceAll("sep ")
+        var result = Regex("sept[ .]", RegexFlag.IgnoreCase).replaceAll(str, "sep ")
         
         // 处理形如UTC-05的字符串
         var zone = ""
@@ -1883,9 +1883,8 @@ public class DateParse{
             // 修改正则表达式，只匹配2位数的时区格式
             var pattern = zone + "[+-]\\d{2}$|" + zone + "[+-]\\d{2}(?=\\s)"
             var regex = Regex(pattern)
-            var matcher = Matcher(regex, result)
             
-            match (matcher.find()) {
+            match (regex.find(result)) {
                 case Some(matchData) => 
                     // 获取匹配位置信息
                     var pos = matchData.matchPosition()
@@ -1893,7 +1892,7 @@ public class DateParse{
                     var matchEnd = pos.end
                     
                     // 构建新的字符串，使用字符串切片操作
-                    var matchStr = matchData.matchStr()
+                    var matchStr = matchData.matchString()
                     
                     // 前半部分 + 匹配内容 + ":00" + 后半部分
                     result = result[0..matchStart] + matchStr + ":00" + result[matchEnd..result.size]
@@ -1912,7 +1911,7 @@ public class DateParse{
         }
 
         // 将"Z"替换为"UTC"
-        result = Matcher(Regex("(?<=\\d)Z(?=\\s|$)"), result).replaceAll(" UTC")
+        result = Regex("(?<=\\d)Z(?=\\s|$)").replaceAll(result, " UTC")
         return result
     }
 }

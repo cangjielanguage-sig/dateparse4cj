@@ -717,8 +717,8 @@ class DateParseTest{
      */
     @TestCase
     public func testParseTestInputs(): Unit{
-        let re = DateParse.default.parseAny(DateTime.now().toString("yyyy/MM/dd HH:mm:ss OOOO"), None, None)
-        let re2 = DateTime.parse(DateTime.now().toString("yyyy/MM/dd HH:mm:ss OOOO"), "yyyy/MM/dd HH:mm:ss OOOO")
+        let re = DateParse.default.parseAny(DateTime.now().format("yyyy/MM/dd HH:mm:ss OOOO"), None, None)
+        let re2 = DateTime.parse(DateTime.now().format("yyyy/MM/dd HH:mm:ss OOOO"), "yyyy/MM/dd HH:mm:ss OOOO")
         @Expect(re.toString(), re2.toString())
 
         for (item in testInputs){
@@ -760,7 +760,7 @@ class DateParseTest{
      */
     @TestCase
     public func testParseStrict(): Unit{
-        let testParseStrict = Array<String>([
+        let testParseStrict : Array<String> = [
             "03-03-14",
             "3.3.2014",
             "08.09.71",
@@ -770,7 +770,7 @@ class DateParseTest{
             "04/02/2014 04:08:09",
             "4/2/2014 04:08:09",
             "hello"
-        ])
+        ]
 
         for (item in testParseStrict){
             let _ = @ExpectThrows(DateParse.default.parseStrict(item, None, None))

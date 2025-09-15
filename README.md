@@ -3,7 +3,7 @@
 </div>
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Date/Time-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -11,7 +11,7 @@
 
 ## 介绍
 
-dateparse 是一个基于 cangjie 标准库实现的高性能、功能丰富的日期时间解析库。它能够自动识别并解析多种格式的日期字符串，支持全球各种常见日期格式，包括各种区域标准、时区处理以及多语言日期表示。该库适合需要处理各种不同格式日期输入的应用程序。
+dateparse4cj 是一个基于 cangjie 标准库实现的高性能、功能丰富的日期时间解析库。它能够自动识别并解析多种格式的日期字符串，支持全球各种常见日期格式，包括各种区域标准、时区处理以及多语言日期表示。该库适合需要处理各种不同格式日期输入的应用程序。
 
 ### 项目特性
 
@@ -174,7 +174,7 @@ public static func retryAmbiguousDateWithSwap(retryAmbiguousDateWithSwap: Bool):
 ### 依赖引用
 ```shell
 [dependencies]
-    dateparse4cj = { git = "https://gitcode.com/Cangjie-SIG/dateparse4cj.git" }
+    dateparse = { git = "https://gitcode.com/leaveWhite9088/dateparse.git" }
 ```
 
 ### 编译构建

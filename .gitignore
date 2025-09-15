@@ -4,3 +4,4 @@ target/
 cjpm.lock
 .idea/
 *.macrocall
+.arts/
