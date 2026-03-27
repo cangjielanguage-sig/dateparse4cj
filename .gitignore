@@ -5,3 +5,4 @@ cjpm.lock
 .idea/
 *.macrocall
 .arts/
+cangjie-repo.toml

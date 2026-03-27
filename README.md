@@ -1,11 +1,7 @@
 <div align="center">
 <h1>dateparse</h1>
 </div>
-<p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/domain-Date/Time-brightgreen" style="display: inline-block;" />
-</p>
+
 
 
 
