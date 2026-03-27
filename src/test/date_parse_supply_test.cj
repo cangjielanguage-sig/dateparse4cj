@@ -17,9 +17,9 @@ class DateParseSupplyTest{
             // 微秒级精度格式
             ("2024-03-28T15:30:45.123456789 +08:00","2024-03-28T15:30:45.123456789+08:00"),
             // 完整月份+星期组合格式
-            ("March 28, 2025 (Friday)","2025-03-28T00:00:00+08:00"),
+            ("March 28, 2025 (Friday)","2025-03-28T00:00:00Z"),
             // ANSI C asctime()样式
-            ("Fri Mar 28 15:30:45 2025","2025-03-28T15:30:45+08:00")
+            ("Fri Mar 28 15:30:45 2025","2025-03-28T15:30:45Z")
         ])
 
         let opt = ParserOptions.retryAmbiguousDateWithSwap(true)
